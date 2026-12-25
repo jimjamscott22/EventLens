@@ -67,7 +67,7 @@ Errors EventLens doesn't recognise yet are listed at the end by source and ID (t
 | `--channel NAME` | Live mode only: which log to read (default: System and Application) |
 | `--max-events N` | Live mode only: newest events to read per log (default 5000). The report warns you if there were more. |
 | `--battery-report PATH` | Report battery health from a file made on the PC with `powercfg /batteryreport /xml /output PATH`; works standalone or alongside event logs |
-| `--timeline` | Also list each boot with how long it ran, how it ended (normal shutdown, crash, or still running), and the warnings and errors logged in the 5 minutes before a crash |
+| `--timeline` | Also list each boot with how long it ran, how it ended (normal shutdown, crash, or still running), and the warnings and errors logged in the 5 minutes before a crash. Includes runs that started before the period but ended in it |
 | `--sleepstudy PATH` | Report sleep and standby problems from `powercfg /sleepstudy /xml /output PATH`; works standalone or alongside event logs |
 | `--include-warnings` | Also list warnings EventLens doesn't recognise yet, not just errors |
 | `--format FORMAT` | `text` (default), `markdown` (for tickets and chat), or `json` (for scripts) |
