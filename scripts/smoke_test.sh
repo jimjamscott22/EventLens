@@ -95,6 +95,9 @@ expect_text "fail-on still prints the report" "Verdict: Serious problems found."
 expect_exit "fail-on passes when nothing is that severe" 0 \
     --file "$sample" --utc --days 1 --fail-on critical
 
+expect_exit "battery report alone" 0 --battery-report tests/fixtures/battery_report.xml
+expect_text "battery report title" "EventLens battery diagnostics" "$workdir/out"
+
 expect_exit "missing file is an error" 2 --file "$workdir/does-not-exist.evtx"
 expect_exit "unwritable output is an error" 2 \
     --file "$sample" --output "$workdir/no-such-folder/report.txt"

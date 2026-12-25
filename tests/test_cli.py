@@ -1,9 +1,14 @@
+import json
+from dataclasses import replace
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
 from eventlens import __version__, cli
 from eventlens.cli import main
+from eventlens.models import Level
+from eventlens.sources import LiveRead
 
 ROOT = Path(__file__).parent.parent
 SAMPLE_WEEK = str(ROOT / "examples" / "sample_week.xml")
@@ -68,7 +73,7 @@ def test_live_mode_reads_each_channel(monkeypatch, capsys):
 
     def fake_read_live(channel, days, max_events):
         calls.append((channel, days, max_events))
-        return []
+        return LiveRead([], truncated=False)
 
     monkeypatch.setattr(cli, "read_live", fake_read_live)
     assert main(["--days", "3"]) == 0
@@ -112,3 +117,29 @@ def test_version(capsys):
         main(["--version"])
     assert exc.value.code == 0
     assert capsys.readouterr().out.strip() == f"eventlens {__version__}"
+
+
+@pytest.mark.parametrize("fmt", ["text", "markdown", "json"])
+@pytest.mark.parametrize("truncated", [True, False])
+def test_report_says_when_a_live_log_was_only_partly_read(
+    monkeypatch, capsys, make_event, fmt, truncated
+):
+    now = datetime.now(timezone.utc)
+    event = replace(make_event("noise", 1, level=Level.INFORMATION), time=now)
+
+    def fake_read_live(channel, days, max_events):
+        return LiveRead([event], truncated=truncated and channel == "System")
+
+    monkeypatch.setattr(cli, "read_live", fake_read_live)
+    assert main(["--format", fmt, "--utc"]) == 0
+    out = capsys.readouterr().out
+    if fmt == "json":
+        oldest = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        expected = [{"channel": "System", "limit": 5000, "oldest": oldest}] if truncated else []
+        assert json.loads(out)["truncated"] == expected
+        return
+    flat = " ".join(out.split())
+    assert ("Only the newest 5,000 System events were read, back to" in flat) == truncated
+    assert "Application events were read" not in flat
+    if fmt == "text":
+        assert all(len(line) <= 75 for line in out.splitlines())

@@ -16,6 +16,7 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 from evtx import PyEvtxParser
 
@@ -30,10 +31,20 @@ DEFAULT_CHANNELS = ("System", "Application")
 _XML_DECL = re.compile(r"^\s*<\?xml[^>]*\?>", re.IGNORECASE)
 # Windows timestamps carry 7 fractional digits; Python accepts at most 6.
 _FRACTION = re.compile(r"\.(\d{6})\d+")
+# The start of an <Event> element, but not <Events> or <EventData>.
+_EVENT_START = re.compile(r"<Event(?=[\s>])")
+_EVENT_END = "</Event>"
 
 
 class SourceError(Exception):
     """Raised when events cannot be read."""
+
+
+class LiveRead(NamedTuple):
+    """Events from a live log. ``truncated`` means older ones were left unread."""
+
+    events: list[Event]
+    truncated: bool
 
 
 def parse_time(value: str) -> datetime:
@@ -96,12 +107,35 @@ def _parse_event(node: ET.Element) -> Event | None:
     )
 
 
-def parse_events_xml(text: str) -> list[Event]:
-    """Parse events from XML.
+def _recover_records(body: str) -> tuple[list[Event | None], int]:
+    """Parse each ``<Event>`` on its own, so a damaged one can't spoil the rest.
 
-    Accepts a file with an ``<Events>`` root element, or the bare stream of
-    ``<Event>`` elements that ``wevtutil qe`` prints by default.
+    Returns one entry per record, None for a damaged one, and the damaged count.
     """
+    starts = [match.start() for match in _EVENT_START.finditer(body)]
+    records: list[Event | None] = []
+    damaged = 0
+    for index, start in enumerate(starts):
+        # Stop at the next record: one cut short must not swallow its neighbour.
+        limit = starts[index + 1] if index + 1 < len(starts) else len(body)
+        end = body.find(_EVENT_END, start, limit)
+        try:
+            if end == -1:
+                raise ET.ParseError("no closing tag")
+            # The namespace may have been declared on the root element.
+            root = ET.fromstring(
+                f'<Events xmlns="{NS["e"]}">{body[start : end + len(_EVENT_END)]}</Events>'
+            )
+        except ET.ParseError:
+            damaged += 1
+            records.append(None)
+            continue
+        records.append(_parse_event(root[0]))
+    return records, damaged
+
+
+def _parse_records(text: str, source: str) -> list[Event | None]:
+    """Parse event XML into one entry per record, None for each unusable one."""
     body = _XML_DECL.sub("", text, count=1).strip()
     if not body:
         return []
@@ -110,14 +144,23 @@ def parse_events_xml(text: str) -> list[Event]:
     try:
         root = ET.fromstring(body)
     except ET.ParseError as exc:
-        raise SourceError(f"Could not parse event XML: {exc}") from exc
+        records, damaged = _recover_records(body)
+        if not any(records):
+            raise SourceError(f"Could not parse event XML: {exc}") from exc
+        logger.warning("Skipped %d unreadable record(s) in %s", damaged, source)
+        return records
+    return [_parse_event(node) for node in root.iter(f"{{{NS['e']}}}Event")]
 
-    events = []
-    for node in root.iter(f"{{{NS['e']}}}Event"):
-        event = _parse_event(node)
-        if event is not None:
-            events.append(event)
-    return events
+
+def parse_events_xml(text: str, source: str = "the event XML") -> list[Event]:
+    """Parse events from XML.
+
+    Accepts a file with an ``<Events>`` root element, or the bare stream of
+    ``<Event>`` elements that ``wevtutil qe`` prints by default. Damaged
+    records are skipped and counted in a warning that names ``source``; it is
+    an error only if no event can be read.
+    """
+    return [event for event in _parse_records(text, source) if event is not None]
 
 
 def decode_wevtutil_output(raw: bytes) -> str:
@@ -217,11 +260,11 @@ def read_file(path: Path) -> list[Event]:
             text = raw.decode("utf-16")
         except UnicodeDecodeError as exc:
             raise SourceError(f"{path} is not a UTF-8 or UTF-16 text file") from exc
-    return parse_events_xml(text)
+    return parse_events_xml(text, source=str(path))
 
 
-def read_live(channel: str, days: int, max_events: int) -> list[Event]:
-    """Query a live Windows event log channel for the last ``days`` days."""
+def read_live(channel: str, days: int, max_events: int) -> LiveRead:
+    """Read the newest ``max_events`` events of the last ``days`` days from a live log."""
     if sys.platform != "win32":
         raise SourceError(
             "Reading live event logs only works on Windows. "
@@ -236,8 +279,12 @@ def read_live(channel: str, days: int, max_events: int) -> list[Event]:
             f"/q:{query}",
             "/f:RenderedXml",
             "/rd:true",
-            f"/c:{max_events}",
+            # One extra shows whether there was more to read.
+            f"/c:{max_events + 1}",
             "/e:Events",
         ]
     )
-    return parse_events_xml(output)
+    # Count damaged records too, so skipping one can't hide that the cap was hit.
+    records = _parse_records(output, source=f"the {channel} log")
+    events = [event for event in records[:max_events] if event is not None]
+    return LiveRead(events, truncated=len(records) > max_events)

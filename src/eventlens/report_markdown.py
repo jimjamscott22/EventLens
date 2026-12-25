@@ -7,7 +7,14 @@ import re
 from eventlens.analyzer import Analysis, Finding
 from eventlens.power import Battery
 from eventlens.power_report import markdown_lines as power_lines
-from eventlens.report import MAX_DETAILS, Clock, computer_text, times
+from eventlens.report import (
+    MAX_DETAILS,
+    Clock,
+    computer_text,
+    standalone_title,
+    times,
+    truncation_notes,
+)
 from eventlens.sleepstudy import SleepStudy
 from eventlens.timeline import Timeline
 from eventlens.timeline_report import markdown_lines as timeline_lines
@@ -92,7 +99,7 @@ def render_markdown(
     """Return the full report as Markdown ending in a newline."""
     clock = Clock(utc)
     if not event_logs_read:
-        lines = ['# EventLens sleep diagnostics', '', 'Event logs were not analyzed.', '']
+        lines = [f'# {standalone_title(sleep)}', '', 'Event logs were not analyzed.', '']
         return '\n'.join(lines + power_lines(batteries, sleep)).rstrip() + '\n'
     lines = [f"# EventLens report for {escape(computer_text(analysis.computers))}", ""]
 
@@ -125,6 +132,8 @@ def render_markdown(
         analysis.headline,
         "",
     ]
+    for note in truncation_notes(analysis, clock):
+        lines += [f"**Warning:** {escape(note)}", ""]
     if analysis.problems:
         lines += ["## Problems", ""]
     for finding in analysis.problems:

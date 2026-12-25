@@ -76,6 +76,15 @@ class UnrecognisedGroup:
     last: datetime | None = None
 
 
+@dataclass(frozen=True)
+class TruncatedLog:
+    """A live log with more events in the period than ``--max-events`` allows."""
+
+    channel: str
+    limit: int
+    oldest: datetime | None  # the oldest event that was read
+
+
 @dataclass
 class Analysis:
     findings: list[Finding]
@@ -86,6 +95,7 @@ class Analysis:
     end: datetime | None
     computers: list[str]
     channels: list[str]
+    truncated: list[TruncatedLog] = field(default_factory=list)
 
     @property
     def problems(self) -> list[Finding]:
@@ -260,11 +270,13 @@ def analyze(
     events: Iterable[Event],
     since: datetime | None = None,
     include_warnings: bool = False,
+    truncated: Iterable[TruncatedLog] = (),
 ) -> Analysis:
     """Group events into findings.
 
     ``since`` drops events older than that time. ``include_warnings`` also
-    lists unrecognised warnings, not just unrecognised errors.
+    lists unrecognised warnings, not just unrecognised errors. ``truncated``
+    names the logs that were only partly read, so the report can say so.
     """
     all_events = list(events)
     window = [e for e in all_events if since is None or e.time >= since]
@@ -338,4 +350,5 @@ def analyze(
         end=max(times, default=None),
         computers=_computer_names(window),
         channels=sorted({e.channel for e in window if e.channel}),
+        truncated=list(truncated),
     )

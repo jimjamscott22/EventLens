@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from eventlens import __version__
-from eventlens.analyzer import analyze
+from eventlens.analyzer import TruncatedLog, analyze
 from eventlens.catalog import Severity
 from eventlens.color import COLOR_MODES, should_color
 from eventlens.models import Event
@@ -59,8 +59,9 @@ def build_parser() -> argparse.ArgumentParser:
         prog="eventlens",
         description=(
             "Explain what went wrong on a Windows PC, in plain English, from its "
-            "event logs or a SleepStudy report. With neither --file nor --sleepstudy, "
-            "reads the live System and Application logs (Windows only)."
+            "event logs, a SleepStudy report, or a battery report. With none of --file, "
+            "--sleepstudy, and --battery-report, reads the live System and Application "
+            "logs (Windows only)."
         ),
     )
     parser.add_argument(
@@ -75,7 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         metavar="PATH",
         help=(
-            "also report battery health from a file made with "
+            "report battery health, alone or with event logs, from a file made with "
             "'powercfg /batteryreport /xml /output PATH'"
         ),
     )
@@ -84,7 +85,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         metavar="PATH",
         help=(
-            "also report sleep and standby problems from a file made with "
+            "report sleep and standby problems, alone or with event logs, from a file made with "
             "'powercfg /sleepstudy /xml /output PATH' (administrator prompt)"
         ),
     )
@@ -165,22 +166,29 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _read_events(args: argparse.Namespace) -> tuple[list[Event], datetime]:
-    """Read every input. Returns the events and the time the window ends at."""
+def _read_events(args: argparse.Namespace) -> tuple[list[Event], datetime, list[TruncatedLog]]:
+    """Read every input.
+
+    Returns the events, the time the window ends at, and the live logs that
+    had more events than ``--max-events`` allows.
+    """
     now = datetime.now(timezone.utc)
     if args.file:
         events = [event for path in args.file for event in read_file(path)]
         newest = max((e.time for e in events), default=now)
-        return events, newest
+        return events, newest, []
 
     channels = args.channel or list(DEFAULT_CHANNELS)
     max_events = args.max_events or DEFAULT_MAX_EVENTS
-    events = [
-        event
-        for channel in channels
-        for event in read_live(channel, days=args.days, max_events=max_events)
-    ]
-    return events, now
+    events = []
+    truncated = []
+    for channel in channels:
+        live = read_live(channel, days=args.days, max_events=max_events)
+        events += live.events
+        if live.truncated:
+            oldest = min((e.time for e in live.events), default=None)
+            truncated.append(TruncatedLog(channel, max_events, oldest))
+    return events, now, truncated
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -188,7 +196,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.file and (args.channel or args.max_events):
         parser.error("--channel and --max-events only apply to live logs, not --file")
-    standalone = args.sleepstudy is not None and not args.file and not args.channel
+    power_report = args.sleepstudy is not None or args.battery_report is not None
+    standalone = power_report and not args.file and not args.channel
     if standalone and (args.max_events or args.timeline):
         parser.error('--max-events and --timeline require event logs (--file or --channel)')
 
@@ -202,13 +211,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         batteries = parse_battery_report(args.battery_report) if args.battery_report else None
         sleep = parse_sleepstudy(args.sleepstudy) if args.sleepstudy else None
-        events, window_end = ([], datetime.now(timezone.utc)) if standalone else _read_events(args)
+        if standalone:
+            events, window_end, truncated = [], datetime.now(timezone.utc), []
+        else:
+            events, window_end, truncated = _read_events(args)
     except SourceError as exc:
         print(f"eventlens: error: {exc}", file=sys.stderr)
         return EXIT_ERROR
 
     since = window_end - timedelta(days=args.days)
-    analysis = analyze(events, since=since, include_warnings=args.include_warnings)
+    analysis = analyze(
+        events, since=since, include_warnings=args.include_warnings, truncated=truncated
+    )
     timeline = build_timeline(events, since) if args.timeline else None
     if args.format == "json":
         text = render_json(

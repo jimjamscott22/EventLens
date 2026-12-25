@@ -7,7 +7,7 @@ from eventlens.analyzer import analyze
 from eventlens.catalog import Severity, lookup
 from eventlens.cli import main
 from eventlens.power import Battery, parse_battery_report
-from eventlens.sources import SourceError
+from eventlens.sources import LiveRead, SourceError
 
 FIXTURE = Path(__file__).parent / "fixtures" / "battery_report.xml"
 SAMPLE = Path(__file__).parent.parent / "examples" / "sample_week.xml"
@@ -95,3 +95,43 @@ def test_bad_battery_report_exits_2(tmp_path, capsys):
     bad.write_text("nope")
     assert main(["--file", str(SAMPLE), "--battery-report", str(bad)]) == 2
     assert "error" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("fmt", ["text", "markdown", "json"])
+def test_battery_report_alone_does_not_read_logs(monkeypatch, capsys, fmt):
+    def forbidden(*args, **kwargs):
+        pytest.fail("read event logs in standalone mode")
+
+    monkeypatch.setattr("eventlens.cli._read_events", forbidden)
+    assert main(["--battery-report", str(FIXTURE), "--format", fmt]) == 0
+    out = capsys.readouterr().out
+    if fmt == "json":
+        doc = json.loads(out)
+        assert doc["report_type"] == "battery_diagnostics"
+        assert doc["batteries"][0]["wear_percent"] == 46
+        assert "verdict" not in doc
+        assert "sleep_study" not in doc
+    else:
+        assert "EventLens battery diagnostics" in out
+        assert "Battery health" in out
+        assert "Verdict:" not in out
+
+
+@pytest.mark.parametrize("option", [["--timeline"], ["--max-events", "5"]])
+def test_battery_report_alone_rejects_event_only_options(option):
+    with pytest.raises(SystemExit) as exc:
+        main(["--battery-report", str(FIXTURE), *option])
+    assert exc.value.code == 2
+
+
+def test_battery_report_with_a_channel_still_reads_logs(monkeypatch, capsys):
+    calls = []
+
+    def live(channel, **kwargs):
+        calls.append(channel)
+        return LiveRead([], truncated=False)
+
+    monkeypatch.setattr("eventlens.cli.read_live", live)
+    assert main(["--battery-report", str(FIXTURE), "--channel", "System"]) == 0
+    assert calls == ["System"]
+    assert "Battery health" in capsys.readouterr().out

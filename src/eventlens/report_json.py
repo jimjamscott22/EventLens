@@ -77,6 +77,10 @@ def render_json(
         "period": period,
         "events_read": analysis.events_read,
         "events_in_window": analysis.events_in_window,
+        "truncated": [
+            {"channel": log.channel, "limit": log.limit, "oldest": _iso(log.oldest)}
+            for log in analysis.truncated
+        ],
         "verdict": analysis.verdict,
         "headline": analysis.headline,
         "findings": [_finding(f, verbose) for f in analysis.problems],
@@ -96,7 +100,7 @@ def render_json(
         document = {
             'schema_version': SCHEMA_VERSION,
             'eventlens_version': __version__,
-            'report_type': 'sleep_diagnostics',
+            'report_type': 'sleep_diagnostics' if sleep is not None else 'battery_diagnostics',
         }
     document.update(json_data(batteries, sleep))
     if timeline is not None:

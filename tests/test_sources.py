@@ -246,7 +246,7 @@ def test_wevtutil_is_asked_for_unicode_output(monkeypatch):
         stderr = b""
 
     monkeypatch.setattr(sources.subprocess, "run", lambda cmd, **kw: seen.append(cmd) or Done())
-    assert read_live("System", days=1, max_events=5) == []
+    assert read_live("System", days=1, max_events=5) == ([], False)
     assert "/uni:true" in seen[0]
 
 
@@ -284,3 +284,60 @@ def test_live_reading_explains_it_needs_windows(monkeypatch):
     monkeypatch.setattr(sources.sys, "platform", "linux")
     with pytest.raises(SourceError, match="only works on Windows"):
         read_live("System", days=7, max_events=100)
+
+
+# --- Damaged records in XML ---
+
+GOOD = EVENT.format(provider="Good", event_id=1)
+BAD_CHARACTER = EVENT.format(provider="Bad&#x1;", event_id=2)
+CUT_SHORT = GOOD[: GOOD.index("</System>")]
+
+
+@pytest.mark.parametrize("damaged", [BAD_CHARACTER, CUT_SHORT], ids=["bad character", "cut short"])
+@pytest.mark.parametrize("wrap", ["<Events>{}</Events>", "{}"], ids=["root", "bare stream"])
+def test_damaged_xml_record_is_skipped_and_logged(tmp_path, caplog, damaged, wrap):
+    path = tmp_path / "log.xml"
+    path.write_text(wrap.format(GOOD + damaged + GOOD), encoding="utf-8")
+    with caplog.at_level("WARNING", logger="eventlens.sources"):
+        events = read_file(path)
+    assert [e.provider for e in events] == ["Good", "Good"]
+    assert "Skipped 1 unreadable record(s)" in caplog.text
+    assert "log.xml" in caplog.text
+
+
+def test_recovery_keeps_a_namespace_declared_on_the_root():
+    namespace = f' xmlns="{sources.NS["e"]}"'
+    body = (GOOD + BAD_CHARACTER).replace(namespace, "")
+    assert len(parse_events_xml(f"<Events{namespace}>{body}</Events>")) == 1
+
+
+@pytest.mark.parametrize("text", [BAD_CHARACTER, CUT_SHORT, "<Events><oops></Events>"])
+def test_xml_with_nothing_readable_is_still_an_error(text):
+    with pytest.raises(SourceError, match="Could not parse event XML"):
+        parse_events_xml(text)
+
+
+# --- The live event cap ---
+
+
+@pytest.mark.parametrize(
+    ("records", "kept", "truncated"),
+    [
+        ([GOOD] * 2, 2, False),
+        ([GOOD] * 3, 3, False),
+        ([GOOD] * 4, 3, True),
+        # A damaged record still counts towards the cap.
+        ([GOOD, BAD_CHARACTER, GOOD, GOOD], 2, True),
+    ],
+)
+def test_live_read_reports_when_the_cap_is_hit(monkeypatch, records, kept, truncated):
+    seen = []
+    monkeypatch.setattr(sources.sys, "platform", "win32")
+    monkeypatch.setattr(
+        sources,
+        "_run_wevtutil",
+        lambda args: seen.append(args) or f"<Events>{''.join(records)}</Events>",
+    )
+    live = read_live("System", days=7, max_events=3)
+    assert "/c:4" in seen[0]
+    assert (len(live.events), live.truncated) == (kept, truncated)

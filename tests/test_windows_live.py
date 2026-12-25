@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_live_system_log_is_read_and_parsed():
-    events = read_live("System", days=30, max_events=50)
+    events = read_live("System", days=30, max_events=50).events
     assert events
     assert all(e.provider and e.event_id for e in events)
 
@@ -41,6 +41,6 @@ def test_non_ascii_text_survives_a_live_read():
         check=True,
         capture_output=True,
     )
-    events = read_live("Application", days=1, max_events=200)
+    events = read_live("Application", days=1, max_events=200).events
     texts = [" ".join(e.data.values()) for e in events]
     assert any(marker in text for text in texts), texts[:5]

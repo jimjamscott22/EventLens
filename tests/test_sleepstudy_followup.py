@@ -9,7 +9,7 @@ from test_sleepstudy import DESKTOP_STUDY, battery_study
 
 from eventlens.cli import main
 from eventlens.sleepstudy import parse_sleepstudy
-from eventlens.sources import SourceError
+from eventlens.sources import LiveRead, SourceError
 
 
 @pytest.mark.parametrize("fmt", ["text", "markdown", "json"])
@@ -46,7 +46,7 @@ def test_explicit_channel_still_reads_logs(monkeypatch, capsys):
 
     def live(channel, **kwargs):
         calls.append(channel)
-        return []
+        return LiveRead([], truncated=False)
 
     monkeypatch.setattr("eventlens.cli.read_live", live)
     assert main(["--sleepstudy", str(DESKTOP_STUDY), "--channel", "System"]) == 0
