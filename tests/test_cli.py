@@ -143,3 +143,25 @@ def test_report_says_when_a_live_log_was_only_partly_read(
     assert "Application events were read" not in flat
     if fmt == "text":
         assert all(len(line) <= 75 for line in out.splitlines())
+
+
+@pytest.mark.parametrize("fmt", ["text", "markdown", "json"])
+def test_reading_the_same_log_twice_changes_nothing(capsys, caplog, fmt):
+    options = ["--utc", "--timeline", "--format", fmt]
+    main(["--file", SAMPLE_WEEK, *options])
+    once = capsys.readouterr().out
+    main(["--file", SAMPLE_WEEK, "--file", SAMPLE_WEEK, *options])
+    assert capsys.readouterr().out == once
+    assert "Ignored 101 duplicate event(s)" in caplog.text
+
+
+def test_a_channel_named_twice_is_read_once(monkeypatch):
+    calls = []
+
+    def fake_read_live(channel, days, max_events):
+        calls.append(channel)
+        return LiveRead([], truncated=False)
+
+    monkeypatch.setattr(cli, "read_live", fake_read_live)
+    assert main(["--channel", "System", "--channel", "system"]) == 0
+    assert len(calls) == 1

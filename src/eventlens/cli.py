@@ -20,7 +20,13 @@ from eventlens.report import render
 from eventlens.report_json import render_json
 from eventlens.report_markdown import render_markdown
 from eventlens.sleepstudy import parse_sleepstudy
-from eventlens.sources import DEFAULT_CHANNELS, SourceError, read_file, read_live
+from eventlens.sources import (
+    DEFAULT_CHANNELS,
+    SourceError,
+    read_file,
+    read_live,
+    remove_duplicates,
+)
 from eventlens.timeline import build_timeline
 
 DEFAULT_DAYS = 7
@@ -35,6 +41,8 @@ FAIL_ON_LEVELS = ("low", "medium", "high", "critical")
 EXIT_OK = 0
 EXIT_FINDINGS = 1  # --fail-on found a problem at or above the chosen severity
 EXIT_ERROR = 2
+
+logger = logging.getLogger(__name__)
 
 
 def _positive_int(value: str) -> int:
@@ -174,11 +182,15 @@ def _read_events(args: argparse.Namespace) -> tuple[list[Event], datetime, list[
     """
     now = datetime.now(timezone.utc)
     if args.file:
-        events = [event for path in args.file for event in read_file(path)]
+        loaded = [event for path in args.file for event in read_file(path)]
+        events = remove_duplicates(loaded)
+        if repeats := len(loaded) - len(events):
+            logger.warning("Ignored %d duplicate event(s) found in more than one place", repeats)
         newest = max((e.time for e in events), default=now)
         return events, newest, []
 
-    channels = args.channel or list(DEFAULT_CHANNELS)
+    # Channel names ignore case; reading one twice would count its events twice.
+    channels = {name.lower(): name for name in args.channel or DEFAULT_CHANNELS}.values()
     max_events = args.max_events or DEFAULT_MAX_EVENTS
     events = []
     truncated = []

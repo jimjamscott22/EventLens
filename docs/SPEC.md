@@ -41,7 +41,7 @@ Windows already records all of this, but Event Viewer shows thousands of entries
 
 Already built in `sources.py` (milestone M0).
 
-- `--file` can be repeated to combine logs, for example a System and an Application export.
+- `--file` can be repeated to combine logs, for example a System and an Application export. If they overlap, each record is counted once, matched by computer, log, record ID, time, provider and event ID, and a warning says how many repeats were ignored. Events with no record ID are always kept.
 - Live mode reads the `System` and `Application` channels by default, through `wevtutil`. It needs no admin rights.
 - Damaged `.evtx` and XML records (in a file or from a live log) are skipped and the count is shown as a warning. It is an error only if no event can be read from the XML.
 - `.evtx` files contain no readable message text (Windows builds it at display time), so explanations come from the catalog, keyed by provider and event ID, never from message text.
