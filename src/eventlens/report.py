@@ -165,6 +165,23 @@ def computer_text(computers: list[str]) -> str:
     return f"{computers[0]} and {others} other{'s' if others > 1 else ''}"
 
 
+def truncation_notes(analysis: Analysis, clock: Clock) -> list[str]:
+    """One sentence per live log that was only partly read."""
+    notes = []
+    for log in analysis.truncated:
+        back_to = f", back to {clock.short(log.oldest)}" if log.oldest is not None else ""
+        notes.append(
+            f"Only the newest {log.limit:,} {log.channel} events were read{back_to}. "
+            "Older ones were not checked. Use a larger --max-events to include them."
+        )
+    return notes
+
+
+def standalone_title(sleep: SleepStudy | None) -> str:
+    """The title of a report made without event logs."""
+    return f"EventLens {'sleep' if sleep is not None else 'battery'} diagnostics"
+
+
 def render(
     analysis: Analysis,
     top: int = 10,
@@ -183,7 +200,7 @@ def render(
     """
     clock = Clock(utc)
     if not event_logs_read:
-        lines = ['EventLens sleep diagnostics', 'Event logs were not analyzed.', '']
+        lines = [standalone_title(sleep), 'Event logs were not analyzed.', '']
         return '\n'.join(lines + power_lines(batteries, sleep)).rstrip() + '\n'
     lines = _wrap(f"EventLens report for {computer_text(analysis.computers)}", indent=4)
 
@@ -211,6 +228,8 @@ def render(
         *_wrap(analysis.headline),
         "",
     ]
+    for note in truncation_notes(analysis, clock):
+        lines += [*_wrap(f"Warning: {note}", indent=len("Warning: ")), ""]
     for finding in analysis.problems:
         lines += _finding_block(finding, clock, verbose, color)
     lines += _normal_section(analysis)

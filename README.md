@@ -65,7 +65,8 @@ Errors EventLens doesn't recognise yet are listed at the end by source and ID (t
 | `--file PATH` | Read an exported `.evtx` or `.xml` log (repeat to combine several) |
 | `--days N` | Look at the last N days (1 to 36500, default 7). For files, counted back from the newest event in the file. |
 | `--channel NAME` | Live mode only: which log to read (default: System and Application) |
-| `--battery-report PATH` | Also report battery health from a file made on the PC with `powercfg /batteryreport /xml /output PATH` |
+| `--max-events N` | Live mode only: newest events to read per log (default 5000). The report warns you if there were more. |
+| `--battery-report PATH` | Report battery health from a file made on the PC with `powercfg /batteryreport /xml /output PATH`; works standalone or alongside event logs |
 | `--timeline` | Also list each boot with how long it ran, how it ended (normal shutdown, crash, or still running), and the warnings and errors logged in the 5 minutes before a crash |
 | `--sleepstudy PATH` | Report sleep and standby problems from `powercfg /sleepstudy /xml /output PATH`; works standalone or alongside event logs |
 | `--include-warnings` | Also list warnings EventLens doesn't recognise yet, not just errors |
@@ -78,13 +79,14 @@ Errors EventLens doesn't recognise yet are listed at the end by source and ID (t
 
 Run `eventlens --help` for all of them. Exit code 0 means a report was produced; 1 means `--fail-on` found a problem at or above the severity you chose (the report is still produced); 2 means bad arguments, an unreadable log, or a report file that couldn't be written.
 
-`eventlens --sleepstudy sleepstudy.xml` works offline on any OS without reading
-live logs. Add `--file system.evtx` to combine exported logs, or `--channel System`
-to explicitly read live Windows logs. Standalone reports contain sleep diagnostics
-without an event-log verdict; sleep results never trigger `--fail-on`.
+`eventlens --sleepstudy sleepstudy.xml` and `eventlens --battery-report battery.xml`
+(or both together) work offline on any OS without reading live logs. Add `--file system.evtx` to combine exported logs, or `--channel System`
+to explicitly read live Windows logs. Standalone reports contain sleep or battery
+diagnostics without an event-log verdict; neither ever triggers `--fail-on`.
 `--timeline` and `--max-events` require event logs. JSON standalone output has
 `report_type: "sleep_diagnostics"`, version fields and `sleep_study`, plus
-`batteries` if requested; event-only fields are absent.
+`batteries` if requested; event-only fields are absent. With only a battery
+report, `report_type` is `"battery_diagnostics"` and there is no `sleep_study`.
 
 For example, to save a Markdown report for a ticket, or to fail a script on serious problems:
 
@@ -143,7 +145,7 @@ Then run `uv run pytest`. A malformed entry fails with a message that names it.
 
 **Tested**
 
-- 387 automated tests, run on Windows, macOS, and Linux with Python 3.11 and 3.13 on every change. One test compares the whole report for the sample week against a saved copy.
+- 411 automated tests, run on Windows, macOS, and Linux with Python 3.11 and 3.13 on every change. One test compares the whole report for the sample week against a saved copy.
 - **Live mode on real Windows:** GitHub's Windows runners read the real System log through `wevtutil`, and write an event with accented and Japanese text and read it back intact.
 - **A real log:** I also ran it on a real 1,881-event Windows 10 System log from 2017 (a sample from the [evtx project](https://github.com/omerbenamram/evtx); not included here). Service names, drive paths, and update titles and error codes all came through correctly.
 
@@ -152,7 +154,7 @@ Then run `uv run pytest`. A malformed entry fails with a message that names it.
 - The battery report parser, which has only been run on a hand-written file that follows `powercfg`'s XML layout, not on a real report. The sleep and throttling rules are also untested on real logs.
 - A normal Windows 10 or 11 PC, a standard (non-administrator) user, or a non-English Windows. Live mode has only run on GitHub's Windows runners, which have administrator rights.
 - Logs captured from a PC that actually crashed. The crash handling is tested with made-up events that follow the documented layouts, not with real crash logs.
-- Speed on very large live logs. By default it reads the newest 5,000 events per log.
+- Speed on very large live logs. By default it reads the newest 5,000 events per log, and says so in the report if there were more.
 
 **Known limitations**
 

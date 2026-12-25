@@ -43,7 +43,7 @@ Already built in `sources.py` (milestone M0).
 
 - `--file` can be repeated to combine logs, for example a System and an Application export.
 - Live mode reads the `System` and `Application` channels by default, through `wevtutil`. It needs no admin rights.
-- Damaged `.evtx` records are skipped and the count is shown as a warning.
+- Damaged `.evtx` and XML records (in a file or from a live log) are skipped and the count is shown as a warning. It is an error only if no event can be read from the XML.
 - `.evtx` files contain no readable message text (Windows builds it at display time), so explanations come from the catalog, keyed by provider and event ID, never from message text.
 
 ## 3. Command line
@@ -59,7 +59,7 @@ eventlens [--file PATH]... [--channel NAME]... [--days N] [--max-events N]
 | `--file PATH` | none (live mode) | Read an exported `.evtx` or `.xml` file. Repeatable. |
 | `--channel NAME` | `System`, `Application` | Live mode only: which channels to read. Repeatable. |
 | `--days N` | 7 | Only look at the last N days (1 to 36500). For live logs this counts back from now. For files it counts back from the newest event in the file, so an export made last month still gives a useful report. |
-| `--max-events N` | 5000 per channel | Live mode only: cap on events read, newest first. |
+| `--max-events N` | 5000 per channel | Live mode only: cap on events read, newest first. If a log had more, the report says so below the verdict (`truncated` in JSON). The exit code does not change. |
 | `--include-warnings` | off | Also list unrecognised **warnings** in the "Not yet recognised" section (errors and critical events are always listed). |
 | `--top N` | 10 | Maximum number of unrecognised event types to list. |
 | `--format FORMAT` | `text` | `text`, `json`, or `markdown` (§7). |
@@ -261,6 +261,7 @@ Rules:
 | `computers`, `channels` | Lists of strings. |
 | `period` | `{"start", "end"}`, or `null` if no events were in the window. |
 | `events_read`, `events_in_window` | Counts. |
+| `truncated` | Live logs with more events than `--max-events`: `channel`, `limit`, and `oldest` (the oldest event read). Empty if everything was read. |
 | `verdict`, `headline` | The same sentences as the text report. |
 | `findings` | Problem findings, most important first. |
 | `normal` | Info findings ("Normal activity"), in the same shape. |
@@ -336,12 +337,14 @@ These were open questions in the first draft. All were settled by keeping the pr
 
 ### SleepStudy follow-up behavior
 
-`--sleepstudy PATH` alone skips event-log reads on every OS. Explicit `--file`
+`--sleepstudy PATH` or `--battery-report PATH`, alone or together, skips
+event-log reads on every OS. Explicit `--file`
 or `--channel` combines sources. Standalone `--timeline` and `--max-events` are
 argument errors. Text/Markdown identify sleep-only diagnostics and omit the event
 verdict; standalone JSON includes `schema_version`, `eventlens_version`,
 `report_type: "sleep_diagnostics"` and the existing `sleep_study` object, plus
-optional `batteries`. Event-only fields are omitted. Combined output is unchanged.
+optional `batteries`. A battery report on its own is titled battery diagnostics
+and has `report_type: "battery_diagnostics"`. Event-only fields are omitted. Combined output is unchanged.
 
 Missing capacity measurements remain unknown internally and are not graded.
 Charging, unknown power sources, invalid capacities and non-idle session types
