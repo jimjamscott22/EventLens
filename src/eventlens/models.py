@@ -43,6 +43,7 @@ class Event:
     computer: str = ""
     message: str = ""
     data: dict[str, str] = field(default_factory=dict, compare=False, hash=False)
+    record_id: int | None = None  # its number in the log, which restarts if the log is cleared
 
     @property
     def is_problem(self) -> bool:

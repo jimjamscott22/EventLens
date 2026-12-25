@@ -89,6 +89,11 @@ def _parse_event(node: ET.Element) -> Event | None:
     except ValueError:
         return None
 
+    try:
+        record_id = int(_text(system.find("e:EventRecordID", NS)))
+    except ValueError:
+        record_id = None
+
     data: dict[str, str] = {}
     for index, item in enumerate(node.iterfind("e:EventData/e:Data", NS), start=1):
         data[item.get("Name") or f"param{index}"] = _text(item)
@@ -104,7 +109,33 @@ def _parse_event(node: ET.Element) -> Event | None:
         computer=_text(system.find("e:Computer", NS)),
         message=message,
         data=data,
+        record_id=record_id,
     )
+
+
+def remove_duplicates(events: list[Event]) -> list[Event]:
+    """Drop repeats of the same log record, as when two exports overlap.
+
+    Events with no record ID are all kept: without one, a repeat can't be told
+    apart from the same thing happening twice.
+    """
+    seen = set()
+    unique = []
+    for event in events:
+        if event.record_id is not None:
+            key = (
+                event.computer.lower(),
+                event.channel.lower(),
+                event.record_id,
+                event.time,
+                event.provider.lower(),
+                event.event_id,
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+        unique.append(event)
+    return unique
 
 
 def _recover_records(body: str) -> tuple[list[Event | None], int]:

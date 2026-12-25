@@ -4,6 +4,7 @@ Run from the repo root: uv run python examples/make_sample_week.py > examples/sa
 """
 
 import sys
+from collections import Counter
 from xml.sax.saxutils import escape
 
 NS = "http://schemas.microsoft.com/win/2004/08/events/event"
@@ -320,6 +321,15 @@ for d in range(1, 8):
 ev("10-07T21:14:00", "Microsoft-Windows-Winlogon", 7001, "info", "System", {"UserSid": "S-1-5-21"})
 
 out.sort(key=lambda s: s.split('SystemTime="')[1][:19])
+
+# Number the records in time order within each log, as Windows does.
+numbers = Counter()
+for i, xml in enumerate(out):
+    channel = xml.split("<Channel>")[1].split("<")[0]
+    numbers[channel] += 1
+    record = f"      <EventRecordID>{1000 + numbers[channel]}</EventRecordID>\n"
+    out[i] = xml.replace("      <Channel>", record + "      <Channel>")
+
 sys.stdout.write(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     "<!-- A made-up week on a troubled PC, for trying EventLens. -->\n"

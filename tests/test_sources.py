@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+from dataclasses import replace
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,7 @@ from eventlens.sources import (
     parse_time,
     read_file,
     read_live,
+    remove_duplicates,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -341,3 +343,38 @@ def test_live_read_reports_when_the_cap_is_hit(monkeypatch, records, kept, trunc
     live = read_live("System", days=7, max_events=3)
     assert "/c:4" in seen[0]
     assert (len(live.events), live.truncated) == (kept, truncated)
+
+
+# --- Duplicates ---
+
+
+def test_record_id_is_read_from_both_file_types(tmp_path):
+    assert read_file(SAMPLE_EVTX)[0].record_id == 426
+    path = tmp_path / "log.xml"
+    path.write_text(GOOD.replace("<Level>", "<EventRecordID>7</EventRecordID><Level>"))
+    assert read_file(path)[0].record_id == 7
+    assert parse_events_xml(GOOD)[0].record_id is None
+
+
+def test_the_same_record_is_kept_once(make_event):
+    event = replace(make_event("EventLog", 6008), record_id=5)
+    other_case = replace(event, computer="test-pc", channel="SYSTEM", provider="eventlog")
+    assert remove_duplicates([event, event, other_case]) == [event]
+
+
+def test_different_records_are_all_kept(make_event):
+    event = replace(make_event("EventLog", 6008), record_id=5)
+    events = [
+        event,
+        replace(event, record_id=6),
+        replace(event, computer="OTHER-PC"),
+        replace(event, channel="Application"),
+        # The numbering restarts when a log is cleared.
+        replace(event, time=event.time + timedelta(days=1)),
+    ]
+    assert remove_duplicates(events) == events
+
+
+def test_events_without_a_record_id_are_never_merged(make_event):
+    event = make_event("EventLog", 6008)
+    assert remove_duplicates([event, event]) == [event, event]

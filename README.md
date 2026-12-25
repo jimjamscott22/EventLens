@@ -62,7 +62,7 @@ Errors EventLens doesn't recognise yet are listed at the end by source and ID (t
 
 | Option | What it does |
 | --- | --- |
-| `--file PATH` | Read an exported `.evtx` or `.xml` log (repeat to combine several) |
+| `--file PATH` | Read an exported `.evtx` or `.xml` log (repeat to combine several; events in more than one file are counted once) |
 | `--days N` | Look at the last N days (1 to 36500, default 7). For files, counted back from the newest event in the file. |
 | `--channel NAME` | Live mode only: which log to read (default: System and Application) |
 | `--max-events N` | Live mode only: newest events to read per log (default 5000). The report warns you if there were more. |
@@ -145,7 +145,7 @@ Then run `uv run pytest`. A malformed entry fails with a message that names it.
 
 **Tested**
 
-- 411 automated tests, run on Windows, macOS, and Linux with Python 3.11 and 3.13 on every change. One test compares the whole report for the sample week against a saved copy.
+- 419 automated tests, run on Windows, macOS, and Linux with Python 3.11 and 3.13 on every change. One test compares the whole report for the sample week against a saved copy.
 - **Live mode on real Windows:** GitHub's Windows runners read the real System log through `wevtutil`, and write an event with accented and Japanese text and read it back intact.
 - **A real log:** I also ran it on a real 1,881-event Windows 10 System log from 2017 (a sample from the [evtx project](https://github.com/omerbenamram/evtx); not included here). Service names, drive paths, and update titles and error codes all came through correctly.
 

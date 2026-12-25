@@ -7,6 +7,7 @@
       <EventID Qualifiers="0">1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-09-20T12:00:00.0000000Z"/>
+      <EventRecordID>1001</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -23,6 +24,7 @@
       <EventID>12</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-09-30T22:00:00.0000000Z"/>
+      <EventRecordID>1001</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -36,6 +38,7 @@
       <EventID Qualifiers="32768">6005</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-09-30T22:00:00.0000000Z"/>
+      <EventRecordID>1002</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -46,6 +49,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T00:00:00.0000000Z"/>
+      <EventRecordID>1003</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -59,6 +63,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T01:07:00.0000000Z"/>
+      <EventRecordID>1004</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -72,6 +77,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T02:14:00.0000000Z"/>
+      <EventRecordID>1005</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -85,6 +91,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T03:21:00.0000000Z"/>
+      <EventRecordID>1006</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -98,6 +105,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T04:28:00.0000000Z"/>
+      <EventRecordID>1007</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -111,6 +119,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T05:35:00.0000000Z"/>
+      <EventRecordID>1008</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -124,6 +133,7 @@
       <EventID>1014</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-01T08:30:00.0000000Z"/>
+      <EventRecordID>1009</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -138,6 +148,7 @@
       <EventID>16392</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T12:00:00.0000000Z"/>
+      <EventRecordID>1010</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -151,6 +162,7 @@
       <EventID>12</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-01T21:02:05.0000000Z"/>
+      <EventRecordID>1011</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -164,6 +176,7 @@
       <EventID Qualifiers="32768">6005</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-01T21:02:05.0000000Z"/>
+      <EventRecordID>1012</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -174,6 +187,7 @@
       <EventID>41</EventID>
       <Level>1</Level>
       <TimeCreated SystemTime="2026-10-01T21:02:20.0000000Z"/>
+      <EventRecordID>1013</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -189,6 +203,7 @@
       <EventID Qualifiers="32768">6008</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T21:02:31.0000000Z"/>
+      <EventRecordID>1014</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -203,6 +218,7 @@
       <EventID Qualifiers="16384">1001</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-01T21:03:40.0000000Z"/>
+      <EventRecordID>1015</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -218,6 +234,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-01T23:00:00.0000000Z"/>
+      <EventRecordID>1016</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -231,6 +248,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T07:01:00.0000000Z"/>
+      <EventRecordID>1017</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -244,6 +262,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T08:08:00.0000000Z"/>
+      <EventRecordID>1018</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -257,6 +276,7 @@
       <EventID>27</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-02T09:00:00.0000000Z"/>
+      <EventRecordID>1019</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -270,6 +290,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T09:15:00.0000000Z"/>
+      <EventRecordID>1020</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -283,6 +304,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T10:22:00.0000000Z"/>
+      <EventRecordID>1021</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -296,6 +318,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T11:29:00.0000000Z"/>
+      <EventRecordID>1022</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -309,6 +332,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T12:36:00.0000000Z"/>
+      <EventRecordID>1023</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -322,6 +346,7 @@
       <EventID>47</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-02T14:00:00.0000000Z"/>
+      <EventRecordID>1024</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -336,6 +361,7 @@
       <EventID Qualifiers="0">14</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T19:37:00.0000000Z"/>
+      <EventRecordID>1025</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -349,6 +375,7 @@
       <EventID Qualifiers="0">4101</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-02T19:38:00.0000000Z"/>
+      <EventRecordID>1026</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -363,6 +390,7 @@
       <EventID Qualifiers="0">1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-02T19:40:00.0000000Z"/>
+      <EventRecordID>1002</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -383,6 +411,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-02T23:00:00.0000000Z"/>
+      <EventRecordID>1027</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -396,6 +425,7 @@
       <EventID>2</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T07:00:00.0000000Z"/>
+      <EventRecordID>1028</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -409,6 +439,7 @@
       <EventID>1014</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-03T08:30:00.0000000Z"/>
+      <EventRecordID>1029</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -423,6 +454,7 @@
       <EventID>12</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-03T10:15:00.0000000Z"/>
+      <EventRecordID>1030</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -436,6 +468,7 @@
       <EventID Qualifiers="32768">6005</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-03T10:15:00.0000000Z"/>
+      <EventRecordID>1031</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -446,6 +479,7 @@
       <EventID>41</EventID>
       <Level>1</Level>
       <TimeCreated SystemTime="2026-10-03T10:15:12.0000000Z"/>
+      <EventRecordID>1032</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -460,6 +494,7 @@
       <EventID Qualifiers="32768">6008</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T10:15:30.0000000Z"/>
+      <EventRecordID>1033</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -474,6 +509,7 @@
       <EventID>16392</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T12:00:00.0000000Z"/>
+      <EventRecordID>1034</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -487,6 +523,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T14:02:00.0000000Z"/>
+      <EventRecordID>1035</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -500,6 +537,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T15:09:00.0000000Z"/>
+      <EventRecordID>1036</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -513,6 +551,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T16:16:00.0000000Z"/>
+      <EventRecordID>1037</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -526,6 +565,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T17:23:00.0000000Z"/>
+      <EventRecordID>1038</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -539,6 +579,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T18:30:00.0000000Z"/>
+      <EventRecordID>1039</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -552,6 +593,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T19:37:00.0000000Z"/>
+      <EventRecordID>1040</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -565,6 +607,7 @@
       <EventID Qualifiers="0">1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-03T20:40:00.0000000Z"/>
+      <EventRecordID>1003</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -585,6 +628,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-03T23:00:00.0000000Z"/>
+      <EventRecordID>1041</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -598,6 +642,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T00:24:00.0000000Z"/>
+      <EventRecordID>1042</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -611,6 +656,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T01:31:00.0000000Z"/>
+      <EventRecordID>1043</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -624,6 +670,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T02:38:00.0000000Z"/>
+      <EventRecordID>1044</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -637,6 +684,7 @@
       <EventID>20</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T03:00:00.0000000Z"/>
+      <EventRecordID>1045</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -653,6 +701,7 @@
       <EventID Qualifiers="32768">1074</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-04T03:05:00.0000000Z"/>
+      <EventRecordID>1046</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -672,6 +721,7 @@
       <EventID>27</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-04T09:00:00.0000000Z"/>
+      <EventRecordID>1047</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -685,6 +735,7 @@
       <EventID Qualifiers="49152">7031</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T11:00:00.0000000Z"/>
+      <EventRecordID>1048</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -702,6 +753,7 @@
       <EventID>47</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-04T14:00:00.0000000Z"/>
+      <EventRecordID>1049</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -716,6 +768,7 @@
       <EventID>12</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-04T18:30:05.0000000Z"/>
+      <EventRecordID>1050</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -729,6 +782,7 @@
       <EventID Qualifiers="32768">6005</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-04T18:30:05.0000000Z"/>
+      <EventRecordID>1051</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -739,6 +793,7 @@
       <EventID>41</EventID>
       <Level>1</Level>
       <TimeCreated SystemTime="2026-10-04T18:30:20.0000000Z"/>
+      <EventRecordID>1052</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -754,6 +809,7 @@
       <EventID Qualifiers="32768">6008</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T18:30:31.0000000Z"/>
+      <EventRecordID>1053</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -768,6 +824,7 @@
       <EventID Qualifiers="16384">1001</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T18:31:40.0000000Z"/>
+      <EventRecordID>1054</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -783,6 +840,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T21:03:00.0000000Z"/>
+      <EventRecordID>1055</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -796,6 +854,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T22:10:00.0000000Z"/>
+      <EventRecordID>1056</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -809,6 +868,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-04T23:00:00.0000000Z"/>
+      <EventRecordID>1057</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -822,6 +882,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-04T23:17:00.0000000Z"/>
+      <EventRecordID>1058</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -835,6 +896,7 @@
       <EventID>20</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T03:00:00.0000000Z"/>
+      <EventRecordID>1059</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -851,6 +913,7 @@
       <EventID Qualifiers="32768">1074</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-05T03:05:00.0000000Z"/>
+      <EventRecordID>1060</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -870,6 +933,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T04:04:00.0000000Z"/>
+      <EventRecordID>1061</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -883,6 +947,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T05:11:00.0000000Z"/>
+      <EventRecordID>1062</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -896,6 +961,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T06:18:00.0000000Z"/>
+      <EventRecordID>1063</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -909,6 +975,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T07:25:00.0000000Z"/>
+      <EventRecordID>1064</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -922,6 +989,7 @@
       <EventID>1014</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-05T08:30:00.0000000Z"/>
+      <EventRecordID>1065</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -936,6 +1004,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T08:32:00.0000000Z"/>
+      <EventRecordID>1066</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -949,6 +1018,7 @@
       <EventID>1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T09:12:00.0000000Z"/>
+      <EventRecordID>1004</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -965,6 +1035,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T09:39:00.0000000Z"/>
+      <EventRecordID>1067</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -978,6 +1049,7 @@
       <EventID>16392</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T12:00:00.0000000Z"/>
+      <EventRecordID>1068</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -991,6 +1063,7 @@
       <EventID Qualifiers="0">1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-05T21:40:00.0000000Z"/>
+      <EventRecordID>1005</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1011,6 +1084,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-05T23:00:00.0000000Z"/>
+      <EventRecordID>1069</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1024,6 +1098,7 @@
       <EventID>27</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-06T09:00:00.0000000Z"/>
+      <EventRecordID>1070</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1037,6 +1112,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T11:05:00.0000000Z"/>
+      <EventRecordID>1071</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1050,6 +1126,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T12:12:00.0000000Z"/>
+      <EventRecordID>1072</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1063,6 +1140,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T13:19:00.0000000Z"/>
+      <EventRecordID>1073</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1076,6 +1154,7 @@
       <EventID>47</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-06T14:00:00.0000000Z"/>
+      <EventRecordID>1074</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1090,6 +1169,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T14:26:00.0000000Z"/>
+      <EventRecordID>1075</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1103,6 +1183,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T15:33:00.0000000Z"/>
+      <EventRecordID>1076</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1116,6 +1197,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T16:40:00.0000000Z"/>
+      <EventRecordID>1077</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1129,6 +1211,7 @@
       <EventID Qualifiers="0">1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T18:40:00.0000000Z"/>
+      <EventRecordID>1006</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1149,6 +1232,7 @@
       <EventID Qualifiers="0">14</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T20:57:00.0000000Z"/>
+      <EventRecordID>1078</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1162,6 +1246,7 @@
       <EventID Qualifiers="0">4101</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-06T20:58:00.0000000Z"/>
+      <EventRecordID>1079</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1176,6 +1261,7 @@
       <EventID>12</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-06T21:02:05.0000000Z"/>
+      <EventRecordID>1080</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1189,6 +1275,7 @@
       <EventID Qualifiers="32768">6005</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-06T21:02:05.0000000Z"/>
+      <EventRecordID>1081</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1199,6 +1286,7 @@
       <EventID>41</EventID>
       <Level>1</Level>
       <TimeCreated SystemTime="2026-10-06T21:02:20.0000000Z"/>
+      <EventRecordID>1082</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1214,6 +1302,7 @@
       <EventID Qualifiers="32768">6008</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T21:02:31.0000000Z"/>
+      <EventRecordID>1083</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1228,6 +1317,7 @@
       <EventID Qualifiers="16384">1001</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-06T21:03:40.0000000Z"/>
+      <EventRecordID>1084</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1243,6 +1333,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-06T23:00:00.0000000Z"/>
+      <EventRecordID>1085</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1256,6 +1347,7 @@
       <EventID>1014</EventID>
       <Level>3</Level>
       <TimeCreated SystemTime="2026-10-07T08:30:00.0000000Z"/>
+      <EventRecordID>1086</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1270,6 +1362,7 @@
       <EventID>16392</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T12:00:00.0000000Z"/>
+      <EventRecordID>1087</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1283,6 +1376,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T18:06:00.0000000Z"/>
+      <EventRecordID>1088</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1296,6 +1390,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T19:13:00.0000000Z"/>
+      <EventRecordID>1089</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1309,6 +1404,7 @@
       <EventID Qualifiers="0">1000</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T19:40:00.0000000Z"/>
+      <EventRecordID>1007</EventRecordID>
       <Channel>Application</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1329,6 +1425,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T20:20:00.0000000Z"/>
+      <EventRecordID>1090</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1342,6 +1439,7 @@
       <EventID>7001</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-07T21:14:00.0000000Z"/>
+      <EventRecordID>1091</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1355,6 +1453,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T21:27:00.0000000Z"/>
+      <EventRecordID>1092</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1368,6 +1467,7 @@
       <EventID Qualifiers="0">10016</EventID>
       <Level>2</Level>
       <TimeCreated SystemTime="2026-10-07T22:34:00.0000000Z"/>
+      <EventRecordID>1093</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
@@ -1381,6 +1481,7 @@
       <EventID>16</EventID>
       <Level>4</Level>
       <TimeCreated SystemTime="2026-10-07T23:00:00.0000000Z"/>
+      <EventRecordID>1094</EventRecordID>
       <Channel>System</Channel>
       <Computer>TEST-PC</Computer>
     </System>
